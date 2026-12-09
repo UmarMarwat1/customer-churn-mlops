@@ -1,0 +1,5 @@
+# Local quality and test tooling
+pytest==9.0.1
+httpx==0.28.1
+ruff==0.14.8
+

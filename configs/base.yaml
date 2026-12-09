@@ -1,0 +1,16 @@
+project:
+  name: customer-churn-mlops
+  version: 0.1.0
+  target_column: Churn
+
+reproducibility:
+  random_seed: 42
+  test_size: 0.20
+  cv_splits: 5
+  shuffle: true
+
+evaluation:
+  primary_metric: roc_auc
+  threshold_source: training_out_of_fold_predictions
+  test_set_policy: untouched_until_final_evaluation
+

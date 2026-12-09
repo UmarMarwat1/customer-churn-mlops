@@ -1,0 +1,9 @@
+# Runtime serving dependencies only
+fastapi==0.123.0
+uvicorn[standard]==0.38.0
+pydantic==2.12.5
+joblib==1.5.2
+pyyaml==6.0.3
+scikit-learn==1.7.2
+xgboost==3.1.2
+
