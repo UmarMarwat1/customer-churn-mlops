@@ -7,10 +7,16 @@
 - Retrieved: 2026-12-09
 - Expected dimensions: 7,043 rows by 21 columns
 - License and redistribution terms: verify the source repository's terms before redistribution.
+- SHA-256: `16320C9C1EC72448DB59AA0A26A0B95401046BEF5D02FD3AEB906448E3055E91`
 
-The raw CSV is preserved as downloaded. EDA identified 11 blank `TotalCharges` values represented as whitespace, despite pandas reporting no nulls when reading the raw strings. These are customers with zero tenure in the sample and will be investigated explicitly in the cleaning phase. No rows or values have been modified in the raw file.
+## Phase 3 cleaning decisions
 
-The SHA-256 checksum is recorded in the Phase 2 completion notes and can be regenerated with `Get-FileHash data/raw/Telco-Customer-Churn.csv -Algorithm SHA256` in PowerShell.
+- Read `TotalCharges` as text first, trim whitespace, and convert to numeric.
+- Fill blank `TotalCharges` with zero only when `tenure == 0`; raise an error for any such blank with nonzero tenure.
+- Map `Churn` from `No`/`Yes` to `0`/`1`.
+- Validate the expected 21-column schema, unique customer IDs, numeric fields, target labels, and absence of missing values after cleaning.
+- Remove exact duplicate rows if any are encountered, and record the number removed.
+- Keep `customerID` in the cleaned audit dataset, but exclude it from the returned model feature matrix.
+- Write processed data to `data/processed/telco_churn_clean.csv` and the validation report to `reports/generated/data_validation.json`.
 
-SHA-256: `16320C9C1EC72448DB59AA0A26A0B95401046BEF5D02FD3AEB906448E3055E91`
-
+The raw CSV remains unchanged. Both generated outputs are excluded from Git; the cleaning code and decisions are version controlled.

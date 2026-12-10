@@ -1,6 +1,6 @@
 # Customer Churn Prediction with MLOps
 
-Phases 1 and 2 establish the reproducible project skeleton, local Python environment, and exploratory analysis for the IBM Telco Customer Churn implementation plan.
+Phases 1-3 establish the reproducible project skeleton, local Python environment, exploratory analysis, and validated data cleaning for the IBM Telco Customer Churn implementation plan.
 
 ## Planned capabilities
 
@@ -16,6 +16,7 @@ Phases 1 and 2 establish the reproducible project skeleton, local Python environ
 
 - Phase 1: repository skeleton, configuration, dependency files, Git repository, and Python virtual environment.
 - Phase 2: IBM sample CSV saved under `data/raw/`, provenance and SHA-256 recorded in `data/README.md`, and EDA notebook completed in `notebooks/01_eda.ipynb`.
+- Phase 3: reusable cleaning and validation implemented in `src/data.py`; processed data and a validation report are generated locally.
 - The raw CSV is excluded from Git. The notebook keeps the source data unchanged.
 
 ## Environment assumptions
@@ -31,5 +32,5 @@ The initial configuration is kept in `configs/base.yaml`. It records the random 
 
 ## Data exploration
 
-The source dataset has 7,043 rows and 21 columns, with 1,869 churn labels (`26.54%`). It has no duplicate records or customer IDs. Eleven whitespace-only `TotalCharges` entries occur at zero tenure; they will be handled and documented during the cleaning phase. The notebook includes churn distribution, contract, tenure, monthly-charge, and payment-method analyses. These rates describe the sample and do not imply causation.
+The source dataset has 7,043 rows and 21 columns, with 1,869 churn labels (`26.54%`). It has no duplicate records or customer IDs. Eleven whitespace-only `TotalCharges` entries occur at zero tenure and are represented as numeric zero in the processed data. The notebook includes churn distribution, contract, tenure, monthly-charge, and payment-method analyses. These rates describe the sample and do not imply causation.
 
