@@ -20,3 +20,9 @@
 - Write processed data to `data/processed/telco_churn_clean.csv` and the validation report to `reports/generated/data_validation.json`.
 
 The raw CSV remains unchanged. Both generated outputs are excluded from Git; the cleaning code and decisions are version controlled.
+
+## Phase 4 split
+
+`src/split.py` creates a reproducible stratified 80/20 split. It takes `random_seed`, `test_size`, and `shuffle` from `configs/base.yaml`, retains `customerID` in the saved partitions for audit traceability, and checks that train/test customer IDs do not overlap. The generated manifest records the configuration, partition row and target counts, and SHA-256 checksums. Modeling features must continue to exclude `customerID`. The held-out test partition is reserved for the single final evaluation phase.
+
+Generated local outputs: `data/processed/train.csv`, `data/processed/test.csv`, and `reports/generated/split_manifest.json`. These are excluded from Git.

@@ -1,6 +1,6 @@
 # Customer Churn Prediction with MLOps
 
-Phases 1-3 establish the reproducible project skeleton, local Python environment, exploratory analysis, and validated data cleaning for the IBM Telco Customer Churn implementation plan.
+Phases 1-4 establish the reproducible project skeleton, local Python environment, exploratory analysis, validated cleaning, and stratified data partitions for the IBM Telco Customer Churn implementation plan.
 
 ## Planned capabilities
 
@@ -17,6 +17,7 @@ Phases 1-3 establish the reproducible project skeleton, local Python environment
 - Phase 1: repository skeleton, configuration, dependency files, Git repository, and Python virtual environment.
 - Phase 2: IBM sample CSV saved under `data/raw/`, provenance and SHA-256 recorded in `data/README.md`, and EDA notebook completed in `notebooks/01_eda.ipynb`.
 - Phase 3: reusable cleaning and validation implemented in `src/data.py`; processed data and a validation report are generated locally.
+- Phase 4: reproducible stratified 80/20 train/test partitions are generated from the raw data using the seed and split size in `configs/base.yaml`; a split manifest records the configuration and file checksums.
 - The raw CSV is excluded from Git. The notebook keeps the source data unchanged.
 
 ## Environment assumptions
