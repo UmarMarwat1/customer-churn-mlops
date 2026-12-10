@@ -26,3 +26,7 @@ The raw CSV remains unchanged. Both generated outputs are excluded from Git; the
 `src/split.py` creates a reproducible stratified 80/20 split. It takes `random_seed`, `test_size`, and `shuffle` from `configs/base.yaml`, retains `customerID` in the saved partitions for audit traceability, and checks that train/test customer IDs do not overlap. The generated manifest records the configuration, partition row and target counts, and SHA-256 checksums. Modeling features must continue to exclude `customerID`. The held-out test partition is reserved for the single final evaluation phase.
 
 Generated local outputs: `data/processed/train.csv`, `data/processed/test.csv`, and `reports/generated/split_manifest.json`. These are excluded from Git.
+
+## Phase 5 features and preprocessing
+
+`src/features.py` adds `total_services`, `tenure_group`, `has_internet`, `has_phone_service`, and `is_month_to_month` from prediction-time customer fields. It does not use `Churn` or `customerID`. The `make_preprocessor("logistic")` pipeline imputes numeric values, standardizes them, imputes categoricals, and one-hot encodes them. `make_preprocessor("tree")` uses the same imputation and encoding but leaves numeric values unscaled for Random Forest and XGBoost. Both are returned unfitted so model training can fit all transformations inside each training fold. Transformed feature names remain available through scikit-learn's `get_feature_names_out()` for later SHAP work.
