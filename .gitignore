@@ -17,6 +17,10 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
 reports/generated/*
 !reports/generated/.gitkeep
 models/*.joblib

@@ -37,6 +37,10 @@ The initial configuration is kept in `configs/base.yaml`. It records the random 
 
 Run `python -m src.train` from the repository root to compare the four classifiers. The search uses the configured seed, five shared stratified folds, eight randomized candidates per model, and one worker. It selects configurations by the configured ROC-AUC score and writes fold means, standard deviations, and selected parameters to `reports/generated/model_comparison.csv`. The script reads only the training partition; it does not inspect the held-out test partition.
 
+## Phase 7 MLflow tracking
+
+After running the Phase 6 comparison, run `python -m src.tracking` to create one MLflow run for the baseline and each selected classifier. Runs include cross-validation and out-of-fold metrics, selected parameters, dataset/configuration/environment provenance, confusion-matrix/ROC/precision-recall plots, out-of-fold predictions, and a fitted scikit-learn pipeline with an input example and signature. Local tracking metadata is stored in the ignored `mlflow.db`; artifacts go under the ignored `mlruns/` directory. Start the local UI with `mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000`.
+
 ## Data exploration
 
 The source dataset has 7,043 rows and 21 columns, with 1,869 churn labels (`26.54%`). It has no duplicate records or customer IDs. Eleven whitespace-only `TotalCharges` entries occur at zero tenure and are represented as numeric zero in the processed data. The notebook includes churn distribution, contract, tenure, monthly-charge, and payment-method analyses. These rates describe the sample and do not imply causation.

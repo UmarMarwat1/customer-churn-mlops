@@ -8,6 +8,7 @@ joblib==1.5.2
 # Explainability, tracking, and analysis
 shap==0.54.1
 mlflow==3.6.0
+SQLAlchemy==2.0.59
 matplotlib==3.10.8
 seaborn==0.13.2
 pyyaml==6.0.3

@@ -30,7 +30,7 @@ SCORING = {
 }
 
 
-def _pipeline(model: Any, preprocessing_type: str) -> Pipeline:
+def make_model_pipeline(model: Any, preprocessing_type: str) -> Pipeline:
     return Pipeline(
         [
             ("preprocessor", make_preprocessor(preprocessing_type)),
@@ -55,10 +55,13 @@ def _metric_record(
     return row
 
 
-def _candidates(seed: int, class_ratio: float) -> list[tuple[str, Pipeline, dict[str, list[Any]]]]:
-    logistic = _pipeline(LogisticRegression(max_iter=2000, random_state=seed), "logistic")
-    forest = _pipeline(RandomForestClassifier(random_state=seed, n_jobs=1), "tree")
-    booster = _pipeline(
+def build_model_candidates(
+    seed: int, class_ratio: float
+) -> list[tuple[str, Pipeline, dict[str, list[Any]]]]:
+    """Return the configured classifier pipelines and their search spaces."""
+    logistic = make_model_pipeline(LogisticRegression(max_iter=2000, random_state=seed), "logistic")
+    forest = make_model_pipeline(RandomForestClassifier(random_state=seed, n_jobs=1), "tree")
+    booster = make_model_pipeline(
         XGBClassifier(
             objective="binary:logistic",
             eval_metric="logloss",
@@ -127,7 +130,7 @@ def compare_models(train_path: Path, output_path: Path, config_path: Path) -> pd
     class_ratio = negatives / positives
     rows: list[dict[str, Any]] = []
 
-    baseline = _pipeline(DummyClassifier(strategy="prior"), "tree")
+    baseline = make_model_pipeline(DummyClassifier(strategy="prior"), "tree")
     baseline_scores = cross_validate(
         baseline,
         X_train,
@@ -139,7 +142,7 @@ def compare_models(train_path: Path, output_path: Path, config_path: Path) -> pd
     )
     rows.append(_metric_record("dummy_prior", baseline_scores))
 
-    for name, estimator, parameter_space in _candidates(seed, class_ratio):
+    for name, estimator, parameter_space in build_model_candidates(seed, class_ratio):
         search = RandomizedSearchCV(
             estimator=estimator,
             param_distributions=parameter_space,
